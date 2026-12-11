@@ -68,7 +68,7 @@ namespace HerStory.Server.Services
                 LastName = user.LastName,
                 Email = user.Email,
                 HashedPassword = BCrypt.Net.BCrypt.HashPassword(user.Password),
-                RoleId = RoleConstants.RoleIds[RoleName.Visitor],
+                RoleId = RoleConstants.RoleIds[RoleName.Contributor],
                 AboutMe = user.AboutMe,
                 CreatedAt = DateTime.Now,
             };
@@ -76,7 +76,8 @@ namespace HerStory.Server.Services
             try
             {
                 var addedUser = await _userRepository.CreateUser(newUser);
-                var changeRoleRequest = await _roleChangeService.RequestRoleChange(addedUser, RoleConstants.RoleIds[RoleName.Contributor]); 
+                // Role de contributeur directement
+                //var changeRoleRequest = await _roleChangeService.RequestRoleChange(addedUser, RoleConstants.RoleIds[RoleName.Contributor]); 
                 return new AuthenticationResult
                 {
                     IsSuccess = true,
